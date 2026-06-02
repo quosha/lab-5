@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Service Center</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; background: #fff; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #4CAF50; color: white; }
+        tr:hover { background: #f1f1f1; }
+        form { margin-bottom: 20px; padding: 15px; background: #fff; border-radius: 5px; }
+        input, textarea { padding: 8px; margin: 5px; width: 300px; border: 1px solid #ddd; border-radius: 3px; }
+        button { padding: 8px 16px; background: #4CAF50; color: white; border: none; border-radius: 3px; cursor: pointer; }
+        button:hover { background: #45a049; }
+    </style>
+</head>
+<body>
+    <h1>Service Center — Repair Requests</h1>
+    <form action="/add" method="post">
+        <input type="text" name="client_name" placeholder="Client name" required>
+        <br>
+        <textarea name="description" placeholder="Description of the problem" rows="3" required></textarea>
+        <br>
+        <button type="submit">Add Request</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Client</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th>Actions</th>
+        </tr>
+        {% for r in requests %}
+        <tr>
+            <td>{{ r[0] }}</td>
+            <td>{{ r[1] }}</td>
+            <td>{{ r[2] }}</td>
+            <td>{{ r[3] }}</td>
+            <td>{{ r[4] }}</td>
+            <td>
+                {% if r[3] == 'CREATED' %}
+                    <a href="/status/{{ r[0] }}/IN_WORK">In Work</a>
+                {% elif r[3] == 'IN_WORK' %}
+                    <a href="/status/{{ r[0] }}/READY">Ready</a>
+                    <a href="/status/{{ r[0] }}/CANCELLED">Cancel</a>
+                {% elif r[3] == 'READY' %}
+                    <a href="/status/{{ r[0] }}/COMPLETED">Complete</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
